@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Deep-State Correlator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+        * {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        body {
+            background: #000 !important;
+        }
+
+        .crt-flicker {
+            animation: crtFlicker 0.15s infinite;
+        }
+
+        @keyframes crtFlicker {
+            0% { opacity: 0.97; }
+            50% { opacity: 1; }
+            100% { opacity: 0.97; }
+        }
+
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.02;
+            z-index: 0;
+        }
+
+        .matrix-rain::before {
+            content: "01010101 10101010 11110000 00001111 01010101 10101010 11110000 00001111 01010101 10101010 11110000 00001111";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: matrixRain 20s linear infinite;
+            color: #22c55e;
+            font-size: 12px;
+            line-height: 1.2;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        @keyframes matrixRain {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .marquee {
+            background: #111;
+            border-bottom: 2px solid #22c55e;
+            overflow: hidden;
+            padding: 8px 0;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marqueeScroll 20s linear infinite;
+            padding-left: 100%;
+            color: #22c55e;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .terminal-box {
+            border: 2px solid #22c55e;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.5), inset 0 0 15px rgba(34, 197, 94, 0.1);
+            background: #0a0a0a;
+        }
+
+        .terminal-input {
+            background: #111 !important;
+            border: 1px solid #22c55e !important;
+            color: #22c55e !important;
+            caret-color: #22c55e !important;
+            text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
+            font-family: 'Roboto Mono', monospace !important;
+        }
+
+        .terminal-input::placeholder {
+            color: #22c55e;
+            opacity: 0.6;
+        }
+
+        .terminal-input:focus {
+            outline: none !important;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.7), inset 0 0 5px rgba(34, 197, 94, 0.2) !important;
+        }
+
+        .blinking-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 20px;
+            background: #22c55e;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+            box-shadow: 0 0 5px #22c55e;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .btn-correlate {
+            background: #000 !important;
+            border: 2px solid #22c55e !important;
+            color: #22c55e !important;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Roboto Mono', monospace !important;
+        }
+
+        .btn-correlate:hover {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.7), 0 0 30px rgba(34, 197, 94, 0.4);
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+            transform: scale(1.02);
+        }
+
+        .terminal-output {
+            background: #0a0a0a;
+            border: 1px solid #22c55e;
+            color: #22c55e;
+            min-height: 200px;
+            padding: 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-y: auto;
+            max-height: 400px;
+            box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.1);
+        }
+
+        .terminal-line {
+            animation: typeEffect 0.05s steps(1);
+            margin: 4px 0;
+        }
+
+        @keyframes typeEffect {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .warning-tag {
+            display: inline-block;
+            background: #22c55e;
+            color: #000;
+            padding: 4px 8px;
+            margin-right: 8px;
+            font-weight: 700;
+            animation: warningFlash 0.5s infinite alternate;
+        }
+
+        @keyframes warningFlash {
+            0% { opacity: 1; text-shadow: 0 0 5px rgba(34, 197, 94, 0.5); }
+            100% { opacity: 0.6; text-shadow: 0 0 10px rgba(34, 197, 94, 0.8); }
+        }
+
+        .conspiracy-result {
+            animation: fadeInGlow 0.8s ease-in;
+            color: #22c55e;
+            text-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+        }
+
+        @keyframes fadeInGlow {
+            0% { opacity: 0; text-shadow: 0 0 0px rgba(34, 197, 94, 0.3); }
+            100% { opacity: 1; text-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(34, 197, 94, 0.2);
+            animation: scanMove 8s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes scanMove {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="crt-flicker min-h-screen flex flex-col items-center justify-center p-4 relative">
+    <!-- Matrix background -->
+    <div class="matrix-rain"></div>
+
+    <!-- Scanline effect -->
+    <div class="scanline"></div>
+
+    <!-- Marquee ticker -->
+    <div class="marquee fixed top-0 left-0 right-0 z-40">
+        <div class="marquee-content">
+            ▓▓ INTERCEPTING SATELLITE FEEDS... ▓▓ DECRYPTING PIGEON FREQUENCIES... ▓▓ ANALYZING TEMPORAL ANOMALIES... ▓▓ ACCESSING DEEP ARCHIVE... ▓▓ SYNCHRONIZING COSMIC PATTERNS... ▓▓
+        </div>
+    </div>
+
+    <!-- Main Terminal -->
+    <div class="w-full max-w-2xl mt-24 relative z-20">
+        <div class="terminal-box p-8 space-y-6">
+            <!-- Title -->
+            <div class="text-center border-b border-green-500 pb-4">
+                <h1 class="text-3xl font-bold text-green-500 tracking-widest" style="text-shadow: 0 0 10px #22c55e;">
+                    ▓▓ DEEP-STATE CORRELATOR ▓▓
+                </h1>
+                <p class="text-xs text-green-500 mt-2 opacity-70">v7.3.1 // CLASSIFIED ACCESS LEVEL 9</p>
+            </div>
+
+            <!-- Input Section -->
+            <div class="space-y-4">
+                <label class="block text-xs text-green-500 uppercase tracking-wider opacity-80">
+                    &gt; Enter target word for correlation:
+                </label>
+                <input
+                    type="text"
+                    id="wordInput"
+                    placeholder="Enter any word..."
+                    class="terminal-input w-full px-4 py-3 rounded"
+                    maxlength="50"
+                />
+            </div>
+
+            <!-- Button -->
+            <button
+                id="correlateBtn"
+                class="btn-correlate w-full py-3 rounded text-sm cursor-pointer"
+            >
+                ▶▶▶ INITIATE OMNI-CORRELATION ▶▶▶
+            </button>
+
+            <!-- Output Terminal -->
+            <div id="terminalOutput" class="terminal-output hidden">
+                <!-- Output will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const wordInput = document.getElementById('wordInput');
+        const correlateBtn = document.getElementById('correlateBtn');
+        const terminalOutput = document.getElementById('terminalOutput');
+
+        // Fragment arrays for conspiracy generation - add more with Copilot autocomplete!
+        const fragmentsA = [
+            "is secretly a highly advanced bio-antenna designed to intercept thoughts",
+            "was invented in 1947 by time-traveling lighthouse keepers from the future",
+            "contains microscopic surveillance units that transmit data to the moon",
+            "is the primary ingredient in the government's mind-control vapor",
+            "was genetically engineered by sentient clouds to influence human behavior",
+            "emits a psychic frequency that only affects people born on Thursdays"
+        ];
+
+        const fragmentsB = [
+            "the global shortage of left-handed scissors",
+            "the hidden dark-side lunar surveillance network",
+            "the mysterious disappearance of odd socks from dryers worldwide",
+            "the international raccoon population explosion of 1987",
+            "the secret distribution of backwards clocks to confuse temporal authorities",
+            "the coordinated silence of all pigeons on Tuesdays"
+        ];
+
+        const fragmentsC = [
+            "The Helvetica Font Lobby",
+            "The Underground Alliance of Angry Dentists",
+            "The Secret Society of Beige Cats",
+            "The Illuminati's Forgotten Cousins (Quadrilluminati)",
+            "The International Guild of Extremely Bored Accountants",
+            "The Department of Unnecessary Paperwork and Bureaucratic Anomalies"
+        ];
+
+        const fragmentsD = [
+            "to completely eliminate the concept of Tuesday",
+            "to enforce mandatory nap time for all humans aged 8-80",
+            "to replace all world currencies with expired coupons",
+            "to make all mirrors face backwards on Wednesdays",
+            "to ensure that nobody ever finds matching tupperware lids again",
+            "to gradually replace all doorknobs with confusing levers"
+        ];
+
+        const loadingMessages = [
+            "Bypassing mainframe firewall...",
+            "Tracing IP packets through interdimensional network...",
+            "Analyzing temporal frequencies across 47 dimensions...",
+            "Decrypting ancient Sumerian server logs...",
+            "Cross-referencing pigeons with satellite imagery...",
+            "Running correlation algorithms on butterfly wing patterns...",
+            "Accessing classified briefcase archives...",
+            "Synchronizing with deep web consensus nodes...",
+            "CORRELATION FOUND!",
+            "Compiling final conspiracy report..."
+        ];
+
+        function getRandomElement(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function clearTerminal() {
+            terminalOutput.innerHTML = '';
+            terminalOutput.classList.remove('hidden');
+        }
+
+        function addTerminalLine(text, delay = 0) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const line = document.createElement('div');
+                    line.className = 'terminal-line';
+                    line.textContent = `> ${text}`;
+                    terminalOutput.appendChild(line);
+                    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+                    resolve();
+                }, delay);
+            });
+        }
+
+        async function runLoadingSequence() {
+            clearTerminal();
+            const delays = [300, 400, 350, 420, 380, 350, 300, 320, 200, 250];
+
+            for (let i = 0; i < loadingMessages.length; i++) {
+                await addTerminalLine(loadingMessages[i], delays[i]);
+            }
+        }
+
+        async function generateConspiracy() {
+            const word = wordInput.value.trim();
+            
+            if (!word) {
+                alert('Please enter a word, citizen.');
+                return;
+            }
+
+            correlateBtn.disabled = true;
+            wordInput.disabled = true;
+
+            await runLoadingSequence();
+
+            // Wait before showing final conspiracy
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            const fragmentA = getRandomElement(fragmentsA);
+            const fragmentB = getRandomElement(fragmentsB);
+            const fragmentC = getRandomElement(fragmentsC);
+            const fragmentD = getRandomElement(fragmentsD);
+
+            const conspiracy = `WARNING: ${word.charAt(0).toUpperCase() + word.slice(1)} is not what it seems. Data logs prove it ${fragmentA}, directly linking it to ${fragmentB}. This entire operation was orchestrated by ${fragmentC} in order to finalize ${fragmentD}. The truth cannot be hidden.`;
+
+            terminalOutput.innerHTML = '';
+            const warningTag = document.createElement('span');
+            warningTag.className = 'warning-tag';
+            warningTag.textContent = '⚠ WARNING ⚠';
+            terminalOutput.appendChild(warningTag);
+
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'conspiracy-result';
+            resultDiv.textContent = conspiracy;
+            resultDiv.style.marginTop = '16px';
+            terminalOutput.appendChild(resultDiv);
+
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+
+            correlateBtn.disabled = false;
+            wordInput.disabled = false;
+            wordInput.value = '';
+            wordInput.focus();
+        }
+
+        correlateBtn.addEventListener('click', generateConspiracy);
+
+        wordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                generateConspiracy();
+            }
+        });
+
+        // Focus input on load
+        wordInput.focus();
+    </script>
+</body>
+</html>
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+          task.completed = !task.completed;
+
+          if (task.completed) {
+            playAirhorn();
+            fireConfetti();
+            showMissionAccomplished();
+          }
+
+          renderTasks();
+        }
+      };
+
+      // Delete task
+      window.deleteTask = (id) => {
+        tasks = tasks.filter(t => t.id !== id);
+        renderTasks();
+      };
+
+      // Escape HTML
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Give up button
+      giveUpBtn.addEventListener('click', () => {
+        if (deactivated) return;
+
+        deactivated = true;
+
+        // Change background and text
+        body.classList.add('deactivated-mode');
+        document.querySelector('.text-center').innerHTML = `
+          <div class="text-3xl md:text-4xl font-light">
+            <p>Task manager deactivated.</p>
+            <p class="text-xl mt-4">Go take a nap, hero.</p>
+          </div>
+        `;
+
+        // Hide the card and footer
+        document.querySelector('.bg-white').style.display = 'none';
+        document.querySelector('.text-center.text-sm').style.display = 'none';
+
+        // Play soft elevator music
+        playSoftElevatorMusic();
+      });
+
+      // Initial render
+      renderTasks();
+    </script>
+  </body>
+</html>
